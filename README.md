@@ -1,65 +1,122 @@
-# Student Academic Performance Prediction
+# Predicting Student Academic Performance Using Educational Data Mining
 
-This repository contains the practical part of my MSc Computer Science dissertation at GISMA University of Applied Sciences.
+## 1. Project Overview
 
-My dissertation focuses on predicting students final mathematics grades using machine learning. The main idea of the project is to compare different regression models and see how well they can predict the final grade (G3) from student-related information.
+This MSc dissertation investigates the prediction of students' final mathematics grades (G3) using educational, demographic, family and behavioural characteristics.
 
-For the main experiment, I removed G1 and G2 because these variables contain the students' previous grades. I wanted to see whether the final grade could still be predicted from other information such as study habits, family background, school-related factors, absences and educational support.
+The main experiment excludes previous-period grades (G1 and G2). Additional benchmark experiments evaluate the predictive contribution of previous academic grades.
 
-## Dataset
+## 2. Dataset
 
-I used the Student Performance Mathematics dataset (student-mat.csv). It contains data about secondary-school students and includes demographic, family, behavioural, school and academic information.
+The study uses the Student Performance dataset introduced by Cortez and Silva (2008).
 
-The target variable in this project is G3, which represents the final mathematics grade.
+- Dataset: student-mat.xlsx
+- Observations: 395
+- Original variables: 33
+- Target variable: G3
+- Training observations: 316
+- Testing observations: 79
 
-## Models
+Original dataset source:
+https://archive.ics.uci.edu/dataset/320/student+performance
 
-I compared six regression models:
+## 3. Repository Files
+
+- `student_performance_final.ipynb` — Complete experimental notebook.
+- `student-mat.xlsx` — Mathematics dataset.
+- `requirements.txt` — Required Python packages and versions.
+- `README.md` — Project documentation and reproducibility instructions.
+
+## 4. Software Environment
+
+Python version: 3.14.0
+
+The required Python libraries and their versions are specified in `requirements.txt`.
+
+## 5. Installation and Execution
+
+Download the repository files and open the project directory in a terminal.
+
+Create a virtual environment:
+
+```powershell
+python -m venv .venv
+```
+
+Install the required dependencies on Windows:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+Register the virtual environment as a Jupyter kernel:
+
+```powershell
+.\.venv\Scripts\python.exe -m ipykernel install --user --name dissertation-clean --display-name "Python (Dissertation Clean)"
+```
+
+Execute the complete notebook:
+
+```powershell
+.\.venv\Scripts\python.exe -m nbconvert --to notebook --execute "student_performance_final.ipynb" --output "reproducibility_test.ipynb" --ExecutePreprocessor.timeout=3600 --ExecutePreprocessor.kernel_name=dissertation-clean
+```
+
+The executed notebook will be saved separately, preserving the original notebook.
+
+Alternatively, open the notebook in Visual Studio Code, select the newly created Python environment, and run all cells sequentially.
+
+## 6. Models Evaluated
 
 - Linear Regression
 - Ridge Regression
 - Lasso Regression
 - Decision Tree
 - Random Forest
+- Gradient Boosting
 - XGBoost
+- Dummy Baseline
 
-## Evaluation
+## 7. Experimental Methodology
 
-I used an 80/20 train-test split. The models were evaluated using:
+The experimental framework includes:
 
-- MAE
-- RMSE
-- R²
-- 5-fold cross-validation
+- An 80/20 training and testing split.
+- A fixed random seed of 42 for the data split.
+- Pipeline-based preprocessing.
+- One-hot encoding and numerical standardisation.
+- Hyperparameter optimisation using GridSearchCV for selected models.
+- Five-fold cross-validation on the training dataset.
+- Evaluation using MAE, RMSE and R².
+- Bootstrap confidence intervals using 2,000 resamples.
+- Feature importance and permutation importance analysis.
+- G1/G2 and G2-only benchmark experiments.
+- Zero-grade and absences sensitivity analyses.
 
-Hyperparameter tuning was also carried out for the models that required it.
+## 8. Expected Main Experimental Results
 
-## Main Results
+| Model | Test MAE | Test RMSE | Test R² |
+|---|---:|---:|---:|
+| XGBoost | 3.0821 | 3.8084 | 0.2927 |
+| Random Forest | 3.0712 | 3.8356 | 0.2825 |
+| Gradient Boosting | 3.2869 | 4.0254 | 0.2098 |
+| Linear Regression | 3.3953 | 4.1957 | 0.1415 |
+| Ridge Regression | 3.3722 | 4.2032 | 0.1384 |
+| Decision Tree | 3.4763 | 4.2851 | 0.1045 |
+| Lasso Regression | 3.4751 | 4.3760 | 0.0661 |
+| Dummy Baseline | 3.6459 | 4.5502 | -0.0097 |
 
-For the main experiment without G1 and G2, XGBoost achieved the lowest cross-validation RMSE of 3.9469.
+Random Forest achieved the lowest mean cross-validation RMSE of 3.8911, while XGBoost achieved the lowest held-out test RMSE of 3.8084.
 
-On the final test set, Random Forest produced the best test results with:
+## 9. Reproducibility and Limitations
 
-- MAE: 3.2102
-- RMSE: 3.9928
-- R²: 0.2225
+The notebook was executed following dependency installation in a newly created Python virtual environment.
 
-I also carried out another experiment where G1 and G2 were included. The results improved considerably, with an R² of 0.8079 and RMSE of 1.9845.
+During execution on Windows, Joblib resource-tracking errors were observed. These did not prevent the notebook from completing.
 
-This showed that previous grades contain much stronger information for predicting the final grade.
+Minor numerical differences may occur across operating systems, hardware configurations and dependency versions.
 
-## Notebook
+The inclusion of total annual absences limits conclusions regarding the feasibility of early academic performance prediction.
 
-The file student_performance_prediction.ipynb contains the Python implementation of the project, including data exploration, preprocessing, model training, cross-validation, model evaluation and comparison of the results.
+## 10. Reference
 
-## Tools
-
-The project was developed in Python using Jupyter Notebook and machine-learning libraries such as pandas, NumPy, scikit-learn and XGBoost.
-
-A fixed random state of 42 was used where applicable to make the experiment reproducible.
-
-## Author
-Eid Mohammad Qasimi  
-MSc Computer Science  
-GISMA University of Applied Sciences
-
+Cortez, P. and Silva, A. (2008). Using Data Mining to Predict Secondary School Student Performance.

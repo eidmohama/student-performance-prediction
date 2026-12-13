@@ -109,8 +109,6 @@ Random Forest achieved the lowest mean cross-validation RMSE of 3.8911, while XG
 
 ## 9. Reproducibility and Limitations
 
-## 9. Reproducibility and Limitations
-
 The final revised notebook was re-executed using Python 3.14.0 and Jupyter nbconvert.
 
 ### Final Reproducibility Test Results

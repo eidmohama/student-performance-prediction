@@ -109,9 +109,26 @@ Random Forest achieved the lowest mean cross-validation RMSE of 3.8911, while XG
 
 ## 9. Reproducibility and Limitations
 
-The notebook was executed following dependency installation in a newly created Python virtual environment.
+## 9. Reproducibility and Limitations
 
-During execution on Windows, Joblib resource-tracking errors were observed. These did not prevent the notebook from completing.
+The final revised notebook was re-executed using Python 3.14.0 and Jupyter nbconvert.
+
+### Final Reproducibility Test Results
+
+| Verification | Result |
+|---|---:|
+| Total code cells | 189 |
+| Successfully executed cells | 189 |
+| Unexecuted cells | 0 |
+| Cell execution errors | 0 |
+| Models evaluated | 8 |
+| Matching evaluation metrics | 24/24 |
+
+All MAE, RMSE and R² values matched the previous experimental results to four decimal places.
+
+The latest test was performed using the existing Python virtual environment.
+
+Windows ZMQ warnings and Joblib resource-tracking errors did not prevent successful notebook execution.
 
 Minor numerical differences may occur across operating systems, hardware configurations and dependency versions.
 

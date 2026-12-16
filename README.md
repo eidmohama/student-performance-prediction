@@ -109,21 +109,50 @@ Random Forest achieved the lowest mean cross-validation RMSE of 3.8911, while XG
 
 ## 9. Reproducibility and Limitations
 
-The final notebook was executed following dependency installation in a newly created Python virtual environment.
+The final revised notebook was executed in a clean Python
+virtual environment with the required dependencies installed.
 
 The reproducibility test confirmed:
 
-- Total code cells: 178
-- Successfully executed code cells: 178
+- Total code cells: 185
+- Successfully executed code cells: 185
 - Unexecuted code cells: 0
 - Cell execution errors: 0
-- All 24 main evaluation metrics matched the previously reported results to four decimal places.
+- All 24 main evaluation metrics matched the previously
+  reported results to four decimal places.
+- All six evaluation metrics from the additional zero-grade
+  sensitivity analysis matched the previously reported results.
 
-During execution on Windows, ZMQ runtime warnings and Joblib resource-tracking errors were observed. These did not prevent the notebook from completing successfully.
+### Additional Zero-Grade Sensitivity Analysis
 
-Minor numerical differences may occur across operating systems, hardware configurations and dependency versions.
+All 38 students with zero final mathematics grades had zero
+recorded absences. After excluding these observations, the
+remaining 357 student records were divided into training
+(285) and testing (72) subsets.
 
-The inclusion of total annual absences limits conclusions regarding the feasibility of early academic performance prediction.
+Both Random Forest models were independently tuned using
+five-fold cross-validation on their respective training data.
+
+| Model | Test MAE | Test RMSE | Test R² |
+|---|---:|---:|---:|
+| Random Forest with absences | 2.1920 | 2.7129 | 0.2361 |
+| Random Forest without absences | 2.1191 | 2.7151 | 0.2348 |
+
+The results indicate that absences provided minimal additional
+predictive value after excluding students with zero final grades.
+
+During execution on Windows, ZMQ runtime warnings and Joblib
+resource-tracking errors were observed. These did not prevent
+the notebook from completing successfully.
+
+Minor numerical differences may occur across operating systems,
+hardware configurations and dependency versions.
+
+The inclusion of total annual absences limits conclusions
+regarding the feasibility of early academic performance prediction.
+
+The findings represent predictive associations rather than
+causal relationships.
 
 ## 10. Reference
 
